@@ -8,7 +8,7 @@
     <application
         android:allowBackup="false"
         android:label="Kaizen RolePlay"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false">
 
         <activity
@@ -22,6 +22,5 @@
             </intent-filter>
 
         </activity>
-
     </application>
 </manifest>
