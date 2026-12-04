@@ -1,7 +1,6 @@
 
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <color name="kaizen_black">#0D0E10</color>
     <color name="kaizen_gold">#DAB04B</color>
     <color name="kaizen_white">#FFFFFF</color>
@@ -14,5 +13,4 @@
         <item name="android:windowBackground">#0D0E10</item>
         <item name="android:colorAccent">#DAB04B</item>
     </style>
-
 </resources>
