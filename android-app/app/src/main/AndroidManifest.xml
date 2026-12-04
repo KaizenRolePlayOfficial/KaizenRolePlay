@@ -8,6 +8,8 @@
     <application
         android:allowBackup="false"
         android:label="Kaizen RolePlay"
+        android:icon="@drawable/kaizen_logo"
+        android:roundIcon="@drawable/kaizen_logo"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false">
 
