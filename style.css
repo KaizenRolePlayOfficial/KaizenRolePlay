@@ -416,3 +416,78 @@ body>*:not(.karaso-chaos-bg):not(.karaso-chaos-intro){position:relative;z-index:
 }
 body.karaso-auth-open { overflow: hidden !important; }
 
+
+/* KAIZEN HOME REDESIGN — static home backdrop, original intro retained */
+body.portal-body,
+body.portal-body::before {
+  background: #101113 !important;
+  animation: none !important;
+}
+body.portal-body::before { content: none !important; display: none !important; }
+body.portal-body .karaso-chaos-bg,
+body.portal-body .karaso-ambient-canvas { display: none !important; }
+.portal-body .portal-top { min-height: 76px; background: #101113ed; border-bottom: 1px solid #ffffff16; }
+.portal-body .brand b { background: linear-gradient(145deg,#d5ad58,#745324); color: #111; }
+.kaizen-home-wrap { max-width: 1440px; padding: 0 0 170px !important; }
+.kaizen-home-hero { min-height: min(790px, calc(100svh - 76px)); min-height: clamp(600px, calc(100svh - 76px), 790px); position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; background: #101113; }
+.kaizen-home-art { position: absolute; inset: 0; z-index: -2; background-image: url('./images/kaizen-home-hero.jpg'); background-size: cover; background-position: center 38%; }
+.kaizen-home-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,rgba(8,9,11,.08) 0%,rgba(8,9,11,.12) 35%,rgba(8,9,11,.83) 100%),linear-gradient(0deg,#101113 0%,transparent 24%,rgba(0,0,0,.08) 70%,rgba(0,0,0,.2) 100%); }
+.kaizen-home-copy { width: min(590px, 92%); margin-right: clamp(22px, 8vw, 120px); padding: 65px 0 80px; text-align: right; }
+.kaizen-home-eyebrow,.kaizen-section-kicker { display: inline-block; color: #d7b56b; font-size: 11px; font-weight: 800; letter-spacing: 2.5px; }
+.kaizen-home-copy h1 { margin: 20px 0 14px; font-size: clamp(58px, 9vw, 108px); line-height: 1.04; font-weight: 1000; color: #fff; text-shadow: 0 4px 24px #0009; }
+.kaizen-home-copy h1 strong { color: #fff; }
+.kaizen-home-copy p { max-width: 510px; margin: 22px 0 28px; color: #f0eee9; font-size: clamp(16px,2vw,21px); font-weight: 600; line-height: 2.15; text-shadow: 0 2px 12px #000; }
+.kaizen-home-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+.kaizen-home-primary,.kaizen-home-secondary { min-width: 205px; min-height: 58px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 40px; padding: 13px 25px; font: 800 16px Vazirmatn,Tahoma,sans-serif; cursor: pointer; }
+.kaizen-home-primary { background: #e51e50; color: #fff; box-shadow: 0 12px 32px #0007; }
+.kaizen-home-secondary { background: #fff; color: #171719; }
+.kaizen-home-server { display: flex; align-items: center; gap: 18px; margin-top: 38px; color: #e9e5dc; font-size: 13px; }
+.kaizen-home-server b { color: #fff; text-decoration: underline; text-underline-offset: 4px; letter-spacing: .5px; }
+.kaizen-best-players { min-height: 185px; margin: 0 auto; padding: 34px clamp(22px,6vw,70px); display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #17191d; border: 1px solid #ffffff18; border-radius: 24px; width: calc(100% - 36px); }
+.kaizen-best-players h2 { margin: 7px 0 0; color: #fff; font-size: clamp(24px,4vw,34px); }
+.kaizen-best-players p { margin: 0; color: #c5c5c8; font-size: 16px; }
+
+/* Fixed floating navigation shared by the main site pages */
+.kaizen-bottom-nav { position: fixed !important; z-index: 9000 !important; left: 50% !important; bottom: max(12px, env(safe-area-inset-bottom)) !important; transform: translateX(-50%) !important; width: min(650px, calc(100% - 28px)) !important; min-height: 94px; padding: 9px 10px; display: grid !important; grid-template-columns: repeat(4,minmax(0,1fr)); align-items: stretch; gap: 5px; border: 1px solid #ffffff20; border-radius: 34px; background: rgba(27,27,33,.94); box-shadow: 0 12px 42px #0009, inset 0 1px 0 #ffffff0a; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.kaizen-nav-item { min-width: 0; min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 25px; color: #e6e6e9; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+.kaizen-nav-item.active { background: #e51e50; color: #fff; box-shadow: 0 5px 18px #e51e5035; }
+.kaizen-nav-icon { width: 31px; height: 31px; display: grid; place-items: center; }
+.kaizen-nav-icon svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.kaizen-nav-label { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 1.4; font-weight: 700; }
+body:has(.kaizen-bottom-nav) { padding-bottom: 125px; }
+@media (max-width: 760px) {
+ .portal-body .portal-top { min-height: 68px; padding: 8px 14px; justify-content: space-between; flex-wrap: nowrap; }
+ .portal-body .portal-top .brand { gap: 8px; }
+ .portal-body .portal-top .brand b { width: 38px; height: 38px; }
+ .portal-body .portal-account { width: auto; justify-content: flex-end; }
+ .portal-body .portal-account #portalAuthState { display: none; }
+ .portal-body .portal-account .portal-btn { padding: 9px 12px; }
+ .kaizen-home-wrap { padding-bottom: 155px !important; }
+ .kaizen-home-hero { min-height: 690px; min-height: calc(100svh - 68px); align-items: flex-end; }
+ .kaizen-home-art { background-position: 43% center; }
+ .kaizen-home-shade { background: linear-gradient(0deg,rgba(8,9,11,.97) 0%,rgba(8,9,11,.78) 34%,rgba(8,9,11,.10) 83%),linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.15)); }
+ .kaizen-home-copy { width: 100%; margin: 0; padding: 0 23px 48px; }
+ .kaizen-home-copy h1 { font-size: clamp(54px,15vw,82px); margin-top: 13px; }
+ .kaizen-home-copy p { font-size: 16px; line-height: 2; margin: 16px 0 20px; }
+ .kaizen-home-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
+ .kaizen-home-primary,.kaizen-home-secondary { width: 100%; min-height: 54px; }
+ .kaizen-home-server { margin-top: 22px; flex-wrap: wrap; gap: 8px 14px; }
+ .kaizen-best-players { min-height: 150px; margin-top: 0; padding: 23px 20px; flex-direction: column; align-items: flex-start; justify-content: center; }
+ .kaizen-best-players p { font-size: 14px; }
+ .kaizen-bottom-nav { min-height: 88px; width: calc(100% - 28px) !important; bottom: max(10px, env(safe-area-inset-bottom)) !important; padding: 7px 7px; border-radius: 30px; }
+ .kaizen-nav-item { min-height: 72px; border-radius: 23px; gap: 3px; }
+ .kaizen-nav-icon,.kaizen-nav-icon svg { width: 27px; height: 27px; }
+ .kaizen-nav-label { font-size: 10px; }
+}
+@media (max-width: 370px) { .kaizen-nav-label { font-size: 9px; } .kaizen-nav-icon,.kaizen-nav-icon svg { width: 24px;height:24px; } }
+
+
+/* Kaizen live SA-MP server status */
+.kaizen-home-server.kaizen-server-status{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:12px 24px;margin-top:30px;padding:13px 16px;border:1px solid #ffffff20;border-radius:16px;background:#08090bd9;backdrop-filter:blur(12px);width:max-content;max-width:100%;}
+.kaizen-server-address,.kaizen-server-players{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.kaizen-server-address>span,.kaizen-server-players>span:not(.kaizen-online-dot){font-size:12px;color:#aaa;}
+.kaizen-server-address>b,.kaizen-server-players>b{font-size:13px;color:#f5d477;text-decoration:none;letter-spacing:.3px;}
+.kaizen-online-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#d5a63c;box-shadow:0 0 10px #d5a63c88;}
+.kaizen-online-dot.is-online{background:#35d07f;box-shadow:0 0 10px #35d07f99;}
+.kaizen-online-dot.is-offline{background:#e05252;box-shadow:0 0 10px #e0525288;}
+@media(max-width:600px){.kaizen-home-server.kaizen-server-status{width:100%;gap:10px 16px;padding:12px}.kaizen-server-address,.kaizen-server-players{width:100%;justify-content:space-between}}

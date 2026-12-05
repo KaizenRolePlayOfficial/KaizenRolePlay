@@ -1,9 +1,12 @@
 (()=>{'use strict';
 try {
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const ambient=document.createElement('div'); ambient.className='karaso-chaos-bg'; ambient.setAttribute('aria-hidden','true');
- ambient.innerHTML='<i class="kc-ribbon kc-ribbon-a"></i><i class="kc-ribbon kc-ribbon-b"></i><i class="kc-ribbon kc-ribbon-c"></i><i class="kc-orb kc-orb-a"></i><i class="kc-orb kc-orb-b"></i><i class="kc-flash"></i>';
- document.body.prepend(ambient);
+ const isHomePage=document.body.classList.contains('portal-body');
+ if (!isHomePage) {
+  const ambient=document.createElement('div'); ambient.className='karaso-chaos-bg'; ambient.setAttribute('aria-hidden','true');
+  ambient.innerHTML='<i class="kc-ribbon kc-ribbon-a"></i><i class="kc-ribbon kc-ribbon-b"></i><i class="kc-ribbon kc-ribbon-c"></i><i class="kc-orb kc-orb-a"></i><i class="kc-orb kc-orb-b"></i><i class="kc-flash"></i>';
+  document.body.prepend(ambient);
+ }
  if (!sessionStorage.getItem('karasoChaosIntroShown')) {
   sessionStorage.setItem('karasoChaosIntroShown','1');
   const intro=document.createElement('section'); intro.className='karaso-chaos-intro'; intro.setAttribute('aria-label','Kaizen RolePlay intro');

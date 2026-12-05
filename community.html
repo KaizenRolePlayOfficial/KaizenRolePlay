@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kaizen RolePlay ROLEPLAY | انجمن</title>
 <link rel="stylesheet" href="./style.css?v=20261124-impact"><link rel="stylesheet" href="./community.css?v=20261120-longtext">
-</head>
+<link rel="stylesheet" href="./bottom-nav.css?v=1"></head>
 <body class="kr-forum">
 <script src="./karaso-intro.js?v=20261124-impact"></script>
 <header class="top kr-top">
@@ -17,7 +17,7 @@
 <section class="kr-grid">
 <aside class="kr-side kr-left">
 <section class="kr-panel"><h3><i>♙</i> تیم انجمن</h3><div id="forumTeam" class="kr-panel-body"><div class="kr-person"><b class="kr-avatar">K</b><span><strong>تیم مدیریت Kaizen RolePlay</strong><small>مدیریت انجمن</small></span></div><p class="kr-muted">برای مشاهده امکانات مدیریتی وارد حساب خود شوید.</p></div></section>
-<section class="kr-panel"><h3><i>★</i> اطلاعات انجمن</h3><div class="kr-panel-body"><p class="kr-muted">انجمن رسمی جامعه بازیکنان Kaizen RolePlay ROLEPLAY</p><div class="kr-statline"><span>آدرس سرور</span><b dir="ltr">5.42.217.107:9223</b></div><div class="kr-statline"><span>موضوعات</span><b id="allTopicCount">—</b></div></div></section>
+<section class="kr-panel"><h3><i>★</i> اطلاعات انجمن</h3><div class="kr-panel-body"><p class="kr-muted">انجمن رسمی جامعه بازیکنان Kaizen RolePlay ROLEPLAY</p><div class="kr-statline"><span>آدرس سرور</span><b dir="ltr">5.42.217.107:6313</b></div><div class="kr-statline" data-server-status><span>بازیکنان آنلاین</span><b data-online-count>در حال دریافت...</b></div><div class="kr-statline"><span>موضوعات</span><b id="allTopicCount">—</b></div></div></section>
 </aside>
 <section class="kr-center">
 <section class="kr-welcome"><div><small>Kaizen RolePlay ROLEPLAY COMMUNITY</small><h1>جایی برای <em>زندگی مشترک</em> بازیکنان</h1><p>اخبار، گفتگو، راهنما و تمام اتفاقات Kaizen RolePlay؛ همه در یک جا.</p></div><div class="kr-welcome-stats"><b><strong id="welcomeTopics">—</strong><small>موضوعات</small></b><b><strong id="welcomePosts">—</strong><small>پاسخ‌ها</small></b><b><strong>آنلاین</strong><small>انجمن</small></b></div></section>
@@ -40,4 +40,4 @@
 </main>
 <div class="overlay" id="communityAuthOverlay"><form class="modal" id="communityAuthForm"><button type="button" class="x" id="communityAuthClose">×</button><small>SUPABASE ACCOUNT</small><h2 id="communityAuthTitle">ورود به حساب</h2><label id="communityGameNameWrap" class="community-game-name hidden" style="display:none">نام داخل بازی (فقط هنگام ثبت‌نام)<input type="text" name="display_name" minlength="3" maxlength="24" pattern="[A-Za-z0-9_آ-ی ]+" autocomplete="nickname" placeholder="مثلاً Kaizen_Player"></label><label>ایمیل<input type="email" name="email" required></label><label>رمز عبور<input type="password" name="password" minlength="6" required></label><button class="cta full" type="submit" id="communityAuthSubmit">ورود</button><button type="button" class="secondary full" id="communityAuthToggle">حساب ندارم؛ ثبت‌نام</button><button type="button" class="secondary full" id="communityForgotPassword">فراموشی رمز عبور</button><p class="form-error" id="communityAuthError"></p></form></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>if(!window.supabase){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\/script>')}</script><script src="./supabase-config.js"></script><script>if(!window.supabase){(()=>{const o=document.getElementById('communityAuthOverlay'),f=document.getElementById('communityAuthForm'),t=document.getElementById('communityAuthToggle'),h=document.getElementById('communityAuthTitle'),b=document.getElementById('communityAuthSubmit'),w=document.getElementById('communityGameNameWrap'),n=w.querySelector('input'),e=document.getElementById('communityAuthError');let mode='login';t.onclick=()=>{mode=mode==='login'?'signup':'login';h.textContent=mode==='login'?'ورود به حساب':'ساخت حساب';b.textContent=mode==='login'?'ورود':'ثبت‌نام';t.textContent=mode==='login'?'حساب ندارم؛ ثبت‌نام':'قبلاً حساب ساخته‌ام؛ ورود';w.classList.toggle('hidden',mode!=='signup');w.style.display=mode==='signup'?'block':'none';n.required=mode==='signup'};f.onsubmit=x=>{x.preventDefault();e.textContent='کتابخانه اتصال Supabase بارگذاری نشد؛ اتصال اینترنت/VPN را بررسی و صفحه را دوباره باز کن.'}})()}</script><script src="./community.js?v=20261120-longtext"></script>
-<script src="./auth-modal-fix.js?v=20261125-center"></script></body></html>
+<script src="./auth-modal-fix.js?v=20261125-center"></script><script src="./bottom-nav.js?v=1"></script><script src="./server-status.js?v=1"></script></body></html>
