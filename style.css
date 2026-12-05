@@ -513,3 +513,210 @@ body:has(.kaizen-bottom-nav) { padding-bottom: 125px; }
   #orderOverlay, #successOverlay, #authOverlay { padding:12px !important; overflow-y:auto; align-items:center; }
   #orderOverlay .modal, #successOverlay .modal, #authOverlay .modal { max-height:calc(100dvh - 24px); overflow-y:auto; width:min(100%,470px); }
 }
+
+
+/* KAIZEN HOME — full-viewport cinematic layout inspired by the supplied Iran RolePlay reference */
+body.portal-body {
+  margin: 0 !important;
+  padding: 0 0 0 !important;
+  min-height: 100svh;
+  overflow-x: hidden;
+  background: #08090b !important;
+}
+body.portal-body .portal-top {
+  position: absolute !important;
+  top: 16px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 12000 !important;
+  width: min(1200px, calc(100% - 40px)) !important;
+  min-height: 78px !important;
+  padding: 10px 24px !important;
+  border: 1px solid rgba(255,255,255,.09) !important;
+  border-radius: 27px !important;
+  background: rgba(13,14,16,.94) !important;
+  box-shadow: 0 14px 40px rgba(0,0,0,.34) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+body.portal-body .portal-top .brand { color:#fff !important; }
+body.portal-body .portal-top .brand b { background:#d9b45d !important; color:#111 !important; }
+body.portal-body .portal-account .portal-btn {
+  border-radius: 24px !important;
+  background: #e51e50 !important;
+  color: #fff !important;
+  border: 0 !important;
+}
+.kaizen-home-wrap {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 0 24px !important;
+}
+.kaizen-home-hero {
+  position: relative !important;
+  isolation: isolate !important;
+  width: 100% !important;
+  min-height: 100svh !important;
+  height: 100svh !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #101113 !important;
+}
+.kaizen-home-art {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -2 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: #101113 !important;
+}
+.kaizen-home-art img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 44% !important;
+}
+.kaizen-home-shade {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.12) 24%, rgba(0,0,0,.32) 55%, rgba(0,0,0,.78) 100%),
+    linear-gradient(90deg, rgba(0,0,0,.16), rgba(0,0,0,.22)) !important;
+}
+.kaizen-home-copy {
+  position: relative !important;
+  z-index: 2 !important;
+  width: min(650px, calc(100% - 42px)) !important;
+  margin: 0 auto !important;
+  padding: 128px 0 142px !important;
+  text-align: center !important;
+}
+.kaizen-home-eyebrow {
+  color: #fff !important;
+  text-shadow: 0 2px 12px #000 !important;
+}
+.kaizen-home-copy h1 {
+  margin: 18px 0 18px !important;
+  font-size: clamp(58px, 10vw, 104px) !important;
+  line-height: 1.12 !important;
+  text-align: center !important;
+  text-shadow: 0 4px 24px rgba(0,0,0,.75) !important;
+}
+.kaizen-home-copy p {
+  max-width: 600px !important;
+  margin: 18px auto 28px !important;
+  color: #fff !important;
+  font-size: clamp(16px, 2.3vw, 21px) !important;
+  line-height: 2.05 !important;
+  text-align: center !important;
+  text-shadow: 0 2px 14px rgba(0,0,0,.95) !important;
+}
+.kaizen-home-actions {
+  width: min(520px, 100%) !important;
+  margin: 0 auto !important;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 12px !important;
+}
+.kaizen-home-primary, .kaizen-home-secondary {
+  width: 100% !important;
+  min-height: 58px !important;
+  border-radius: 40px !important;
+  font-size: 17px !important;
+}
+.kaizen-home-primary {
+  background: #e51e50 !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,.35) !important;
+}
+.kaizen-home-secondary {
+  background: #fff !important;
+  color: #171719 !important;
+}
+.kaizen-home-server.kaizen-server-status {
+  width: min(520px,100%) !important;
+  margin: 22px auto 0 !important;
+  justify-content: space-between !important;
+  background: rgba(8,9,11,.62) !important;
+  border-color: rgba(255,255,255,.28) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.kaizen-best-players {
+  margin-top: 0 !important;
+  margin-bottom: 20px !important;
+}
+@media (max-width: 760px) {
+  body.portal-body .portal-top {
+    top: 14px !important;
+    width: calc(100% - 28px) !important;
+    min-height: 66px !important;
+    padding: 8px 14px !important;
+    border-radius: 23px !important;
+  }
+  body.portal-body .portal-top .brand { gap: 8px !important; }
+  body.portal-body .portal-top .brand b { width: 36px !important; height: 36px !important; }
+  body.portal-body .portal-top .brand span { font-size: 15px !important; }
+  body.portal-body .portal-top .brand small { display: none !important; }
+  body.portal-body .portal-account .portal-btn { padding: 9px 12px !important; font-size: 11px !important; }
+  .kaizen-home-wrap { padding: 0 0 20px !important; }
+  .kaizen-home-hero {
+    min-height: 100svh !important;
+    height: 100svh !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .kaizen-home-art {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+  }
+  .kaizen-home-art img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 44% !important;
+  }
+  .kaizen-home-shade { display: block !important; }
+  .kaizen-home-copy {
+    width: calc(100% - 38px) !important;
+    margin: 0 auto !important;
+    padding: 116px 0 132px !important;
+    background: transparent !important;
+  }
+  .kaizen-home-copy h1 {
+    font-size: clamp(52px, 14vw, 76px) !important;
+    margin: 14px 0 !important;
+  }
+  .kaizen-home-copy p {
+    font-size: 16px !important;
+    line-height: 2 !important;
+    margin: 14px auto 20px !important;
+  }
+  .kaizen-home-server.kaizen-server-status {
+    width: 100% !important;
+    gap: 9px 12px !important;
+    padding: 11px 13px !important;
+    margin-top: 18px !important;
+  }
+  .kaizen-bottom-nav {
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+  }
+}
+@media (max-height: 740px) and (max-width: 760px) {
+  .kaizen-home-copy { padding-top: 100px !important; padding-bottom: 118px !important; }
+  .kaizen-home-copy h1 { font-size: clamp(46px, 12vw, 64px) !important; }
+  .kaizen-home-copy p { margin: 10px auto 14px !important; }
+  .kaizen-home-primary, .kaizen-home-secondary { min-height: 50px !important; }
+  .kaizen-home-server.kaizen-server-status { margin-top: 12px !important; }
+}
