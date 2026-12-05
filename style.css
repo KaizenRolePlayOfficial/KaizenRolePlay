@@ -430,9 +430,9 @@ body.portal-body .karaso-ambient-canvas { display: none !important; }
 .portal-body .brand b { background: linear-gradient(145deg,#d5ad58,#745324); color: #111; }
 .kaizen-home-wrap { max-width: 1440px; padding: 0 0 170px !important; }
 .kaizen-home-hero { min-height: min(790px, calc(100svh - 76px)); min-height: clamp(600px, calc(100svh - 76px), 790px); position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; background: #101113; }
-.kaizen-home-art { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
-.kaizen-home-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg,rgba(8,9,11,.08) 0%,rgba(8,9,11,.12) 35%,rgba(8,9,11,.83) 100%),linear-gradient(0deg,#101113 0%,transparent 24%,rgba(0,0,0,.08) 70%,rgba(0,0,0,.2) 100%); }
-.kaizen-home-copy { position: relative; z-index: 2; width: min(590px, 92%); margin-right: clamp(22px, 8vw, 120px); padding: 65px 0 80px; text-align: right; }
+.kaizen-home-art { position: absolute; inset: 0; z-index: -2; background-image: url('./images/kaizen-home-hero.jpg'); background-size: cover; background-position: center 38%; }
+.kaizen-home-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,rgba(8,9,11,.08) 0%,rgba(8,9,11,.12) 35%,rgba(8,9,11,.83) 100%),linear-gradient(0deg,#101113 0%,transparent 24%,rgba(0,0,0,.08) 70%,rgba(0,0,0,.2) 100%); }
+.kaizen-home-copy { width: min(590px, 92%); margin-right: clamp(22px, 8vw, 120px); padding: 65px 0 80px; text-align: right; }
 .kaizen-home-eyebrow,.kaizen-section-kicker { display: inline-block; color: #d7b56b; font-size: 11px; font-weight: 800; letter-spacing: 2.5px; }
 .kaizen-home-copy h1 { margin: 20px 0 14px; font-size: clamp(58px, 9vw, 108px); line-height: 1.04; font-weight: 1000; color: #fff; text-shadow: 0 4px 24px #0009; }
 .kaizen-home-copy h1 strong { color: #fff; }
@@ -464,7 +464,7 @@ body:has(.kaizen-bottom-nav) { padding-bottom: 125px; }
  .portal-body .portal-account .portal-btn { padding: 9px 12px; }
  .kaizen-home-wrap { padding-bottom: 155px !important; }
  .kaizen-home-hero { min-height: 690px; min-height: calc(100svh - 68px); align-items: flex-end; }
- .kaizen-home-art { object-position: 43% center; }
+ .kaizen-home-art { background-position: 43% center; }
  .kaizen-home-shade { background: linear-gradient(0deg,rgba(8,9,11,.97) 0%,rgba(8,9,11,.78) 34%,rgba(8,9,11,.10) 83%),linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.15)); }
  .kaizen-home-copy { width: 100%; margin: 0; padding: 0 23px 48px; }
  .kaizen-home-copy h1 { font-size: clamp(54px,15vw,82px); margin-top: 13px; }
@@ -491,3 +491,25 @@ body:has(.kaizen-bottom-nav) { padding-bottom: 125px; }
 .kaizen-online-dot.is-online{background:#35d07f;box-shadow:0 0 10px #35d07f99;}
 .kaizen-online-dot.is-offline{background:#e05252;box-shadow:0 0 10px #e0525288;}
 @media(max-width:600px){.kaizen-home-server.kaizen-server-status{width:100%;gap:10px 16px;padding:12px}.kaizen-server-address,.kaizen-server-players{width:100%;justify-content:space-between}}
+
+
+/* KAIZEN FIX 2026-12-05: show the complete CJ + Ryder artwork on phones */
+.kaizen-home-art { background: #101113 !important; }
+.kaizen-home-art img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 38%; }
+@media (max-width:760px) {
+  .kaizen-home-hero { min-height:0 !important; height:auto; display:flex; flex-direction:column; align-items:stretch; overflow:hidden; }
+  .kaizen-home-art { position:relative !important; inset:auto !important; z-index:0 !important; display:block; width:100%; height:auto; aspect-ratio:16 / 9; flex:0 0 auto; background:#101113 !important; }
+  .kaizen-home-art img { width:100%; height:100%; object-fit:contain !important; object-position:center center !important; }
+  .kaizen-home-shade { display:none; }
+  .kaizen-home-copy { position:relative; z-index:1; width:100%; margin:0; padding:24px 22px 38px; background:linear-gradient(180deg,#101113 0%,#17191d 100%); }
+}
+/* Purchase/auth dialogs must appear above the floating navigation in the app */
+.overlay { z-index:20000 !important; }
+.overlay.show { display:grid !important; }
+#orderOverlay { z-index:20010 !important; }
+#successOverlay { z-index:20020 !important; }
+#authOverlay { z-index:20030 !important; }
+@media(max-width:560px) {
+  #orderOverlay, #successOverlay, #authOverlay { padding:12px !important; overflow-y:auto; align-items:center; }
+  #orderOverlay .modal, #successOverlay .modal, #authOverlay .modal { max-height:calc(100dvh - 24px); overflow-y:auto; width:min(100%,470px); }
+}
