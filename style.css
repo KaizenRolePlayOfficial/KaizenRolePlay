@@ -1231,3 +1231,119 @@ body.kr-shop .kaizen-motion-bg::before {
   opacity: 1 !important;
   animation: kaizen-energy-sweep 17s ease-in-out infinite alternate !important;
 }
+
+
+/* Purchase dialog behaves like the login/register dialog: centered overlay, not page-end content. */
+body.kr-shop #orderOverlay,
+body.kr-shop #authOverlay,
+body.kr-shop #successOverlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  display: none;
+  place-items: center !important;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)) !important;
+  overflow-y: auto !important;
+  background: rgba(2, 4, 14, .78) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(.7) !important;
+  backdrop-filter: blur(12px) saturate(.7) !important;
+}
+body.kr-shop #orderOverlay.show,
+body.kr-shop #authOverlay.show,
+body.kr-shop #successOverlay.show {
+  display: grid !important;
+}
+body.kr-shop #orderOverlay .modal,
+body.kr-shop #authOverlay .modal,
+body.kr-shop #successOverlay .modal {
+  position: relative !important;
+  width: min(100%, 480px) !important;
+  max-height: min(86svh, 760px) !important;
+  overflow-y: auto !important;
+  margin: auto !important;
+  overscroll-behavior: contain;
+  border: 1px solid rgba(70, 225, 255, .38) !important;
+  border-radius: 24px !important;
+  background: rgba(12, 16, 34, .97) !important;
+  box-shadow: 0 30px 100px rgba(0,0,0,.72), 0 0 35px rgba(54,190,255,.12) !important;
+}
+body.kr-shop.kaizen-order-open {
+  overflow: hidden !important;
+}
+@media (max-width: 600px) {
+  body.kr-shop #orderOverlay,
+  body.kr-shop #authOverlay,
+  body.kr-shop #successOverlay {
+    padding: 12px !important;
+  }
+  body.kr-shop #orderOverlay .modal,
+  body.kr-shop #authOverlay .modal,
+  body.kr-shop #successOverlay .modal {
+    width: 100% !important;
+    max-height: 88svh !important;
+    padding: 22px 18px !important;
+  }
+}
+
+
+/* WebView/mobile performance profile: keep the look, lower GPU compositing cost. */
+.kaizen-motion-bg,
+body.kr-forum::before, body.kr-shop::before,
+body.kr-forum::after, body.kr-shop::after {
+  will-change: auto !important;
+}
+.kaizen-motion-bg .km-shape {
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  box-shadow: none !important;
+  animation: kaizen-light-drift 34s ease-in-out infinite alternate !important;
+}
+.kaizen-motion-bg .km-orbit,
+.kaizen-motion-bg .km-hex,
+.kaizen-motion-bg .km-ring,
+.kaizen-motion-bg .km-diamond,
+.kaizen-motion-bg .km-cube,
+.kaizen-motion-bg .km-pill,
+.kaizen-motion-bg .km-cross {
+  box-shadow: none !important;
+}
+body.kr-forum::before, body.kr-shop::before {
+  filter: none !important;
+  animation: kaizen-light-drift 42s ease-in-out infinite alternate !important;
+}
+body.kr-forum::after, body.kr-shop::after {
+  animation: none !important;
+  opacity: .28 !important;
+}
+body.kr-forum .kr-panel,
+body.kr-forum .kr-welcome,
+body.kr-forum .kr-activity,
+body.kr-forum .kr-category-area,
+body.kr-forum .kr-tickets,
+body.kr-shop .hero-card,
+body.kr-shop .item,
+body.kr-shop .steps,
+body.kr-shop .top {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.kr-shop .top { backdrop-filter: none !important; }
+@keyframes kaizen-light-drift {
+  0% { transform: translate3d(-1%, 0, 0) scale(1); }
+  100% { transform: translate3d(1%, 1%, 0) scale(1.025); }
+}
+@media (max-width: 760px) {
+  .kaizen-motion-bg .km-shape {
+    animation-duration: 48s !important;
+    opacity: .43 !important;
+  }
+  body.kr-forum::before, body.kr-shop::before {
+    animation-duration: 60s !important;
+  }
+  body.kr-forum::after, body.kr-shop::after { display: none !important; }
+  .kaizen-motion-bg::before { animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kaizen-motion-bg .km-shape,
+  body.kr-forum::before, body.kr-shop::before { animation: none !important; }
+}
