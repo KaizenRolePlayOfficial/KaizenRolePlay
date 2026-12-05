@@ -105,3 +105,262 @@
 }
 
 .kr-forum{background:#050505!important}.kr-top{background:#080807!important;border-bottom-color:#b8953e!important}.kr-panel,.kr-welcome,.kr-activity,.kr-category-area,.kr-tickets{background:#14120d!important;border-color:#3c301b!important}.kr-panel h3{background:#1c1911!important}.kr-panel h3 i{color:#e2bf62!important;background:#3b2f18!important}.kr-top nav a.active,.kr-top nav a:hover{background:#d0aa4c!important;color:#111!important}
+
+/* Neon motion page accents */
+.kr-noticebar a{background:linear-gradient(110deg,rgba(20,42,66,.92),rgba(49,22,67,.9));border-color:rgba(50,245,229,.25);box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.kr-statline b{color:#50f1e5!important}
+.kr-panel h3 i{color:#ff78bc!important;background:rgba(255,61,154,.14)!important}
+
+
+
+/* KAIZEN BACKGROUND REDESIGN 1.1.1 — replace the old flat page backdrop */
+html { background: #070916 !important; }
+body.kr-forum,
+body.kr-shop {
+  background: transparent !important;
+  background-color: transparent !important;
+  position: relative !important;
+  isolation: isolate !important;
+  min-height: 100vh;
+}
+body.kr-forum::before,
+body.kr-shop::before {
+  content: "";
+  position: fixed;
+  inset: -18%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 22%, rgba(0, 238, 255, .42), transparent 28%),
+    radial-gradient(ellipse at 82% 16%, rgba(133, 48, 255, .43), transparent 31%),
+    radial-gradient(ellipse at 74% 78%, rgba(255, 35, 145, .34), transparent 30%),
+    radial-gradient(ellipse at 24% 84%, rgba(0, 111, 255, .30), transparent 32%),
+    conic-gradient(from 40deg at 50% 50%, #090d25, #11133a, #190c2d, #071a2a, #090d25);
+  background-size: 135% 135%, 130% 130%, 140% 140%, 130% 130%, 100% 100%;
+  animation: kaizen-bg-flow 24s ease-in-out infinite alternate;
+  filter: saturate(1.35);
+}
+body.kr-forum::after,
+body.kr-shop::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .68;
+  background:
+    linear-gradient(115deg, transparent 0 17%, rgba(0, 229, 255, .10) 17.1%, transparent 17.6% 49%, rgba(255, 47, 166, .10) 49.1%, transparent 49.6%),
+    repeating-linear-gradient(0deg, transparent 0 67px, rgba(105, 208, 255, .075) 68px, transparent 69px),
+    repeating-linear-gradient(90deg, transparent 0 67px, rgba(170, 103, 255, .065) 68px, transparent 69px);
+  mask-image: radial-gradient(ellipse at center, #000 0%, rgba(0,0,0,.8) 58%, transparent 100%);
+  animation: kaizen-grid-slide 34s linear infinite;
+}
+body.kr-shop::before {
+  background:
+    radial-gradient(ellipse at 14% 18%, rgba(255, 34, 160, .46), transparent 30%),
+    radial-gradient(ellipse at 86% 24%, rgba(0, 235, 255, .38), transparent 29%),
+    radial-gradient(ellipse at 72% 84%, rgba(255, 129, 35, .37), transparent 31%),
+    radial-gradient(ellipse at 22% 78%, rgba(117, 51, 255, .35), transparent 34%),
+    conic-gradient(from 200deg at 50% 50%, #10091e, #21102f, #0a1830, #250b27, #10091e);
+  animation-duration: 19s;
+}
+body.kr-shop::after {
+  opacity: .74;
+  background:
+    linear-gradient(125deg, transparent 0 23%, rgba(255, 47, 166, .13) 23.1%, transparent 23.7% 61%, rgba(0, 238, 255, .11) 61.1%, transparent 61.7%),
+    repeating-linear-gradient(0deg, transparent 0 59px, rgba(255, 106, 188, .07) 60px, transparent 61px),
+    repeating-linear-gradient(90deg, transparent 0 59px, rgba(0, 232, 255, .06) 60px, transparent 61px);
+}
+.kaizen-motion-bg {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  contain: strict;
+}
+.kaizen-motion-bg::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(circle at 18% 35%, rgba(0, 240, 255, .15), transparent 18%),
+    radial-gradient(circle at 82% 62%, rgba(255, 45, 166, .16), transparent 20%),
+    repeating-linear-gradient(135deg, transparent 0 100px, rgba(255,255,255,.045) 101px, transparent 103px 200px);
+  animation: kaizen-energy-sweep 17s ease-in-out infinite alternate;
+}
+.kaizen-motion-bg .km-shape {
+  opacity: .76 !important;
+  filter: drop-shadow(0 0 20px currentColor) drop-shadow(0 0 45px currentColor) !important;
+  mix-blend-mode: screen;
+}
+.kaizen-motion-bg .km-orbit {
+  width: clamp(160px, 24vw, 360px) !important;
+  height: clamp(160px, 24vw, 360px) !important;
+  left: -5% !important;
+  top: 18% !important;
+  border-width: 2px !important;
+  box-shadow: inset 0 0 55px rgba(0,238,255,.16), 0 0 65px rgba(0,238,255,.3) !important;
+}
+.kaizen-motion-bg .km-hex {
+  width: clamp(90px, 13vw, 190px) !important;
+  height: clamp(104px, 15vw, 220px) !important;
+  right: 8% !important;
+  top: 10% !important;
+  background: linear-gradient(145deg, rgba(0,238,255,.24), rgba(118,56,255,.06)) !important;
+}
+.kaizen-motion-bg .km-diamond {
+  width: clamp(70px, 10vw, 145px) !important;
+  height: clamp(70px, 10vw, 145px) !important;
+  left: 35% !important;
+  top: 70% !important;
+}
+.kaizen-motion-bg .km-ring {
+  width: clamp(250px, 34vw, 520px) !important;
+  height: clamp(250px, 34vw, 520px) !important;
+  right: -12% !important;
+  top: 42% !important;
+  border-width: 3px !important;
+  box-shadow: 0 0 0 28px rgba(105,80,255,.07), 0 0 0 70px rgba(0,230,255,.055), 0 0 75px rgba(124,75,255,.3) !important;
+}
+.kaizen-motion-bg .km-triangle {
+  left: 73% !important;
+  top: 78% !important;
+  border-left-width: 65px !important;
+  border-right-width: 65px !important;
+  border-bottom-width: 112px !important;
+}
+.kaizen-motion-bg .km-cube {
+  width: clamp(55px, 8vw, 115px) !important;
+  height: clamp(55px, 8vw, 115px) !important;
+  right: 35% !important;
+  top: 42% !important;
+}
+.kaizen-motion-bg .km-pill {
+  width: clamp(140px, 20vw, 280px) !important;
+  height: 30px !important;
+  left: 49% !important;
+  top: 17% !important;
+}
+.kaizen-motion-bg .km-cross {
+  width: 64px !important;
+  height: 64px !important;
+  right: 8% !important;
+  top: 78% !important;
+}
+body.kr-forum .kaizen-motion-bg .km-orbit { color: #00f0ff !important; border-color: rgba(0,240,255,.85) !important; }
+body.kr-forum .kaizen-motion-bg .km-hex { color: #9c65ff !important; border-color: rgba(156,101,255,.9) !important; }
+body.kr-forum .kaizen-motion-bg .km-diamond { color: #ff4bb6 !important; border-color: rgba(255,75,182,.9) !important; }
+body.kr-forum .kaizen-motion-bg .km-ring { color: #368bff !important; border-color: rgba(54,139,255,.75) !important; }
+body.kr-shop .kaizen-motion-bg .km-orbit { color: #ff36a8 !important; border-color: rgba(255,54,168,.9) !important; }
+body.kr-shop .kaizen-motion-bg .km-hex { color: #00edff !important; border-color: rgba(0,237,255,.9) !important; }
+body.kr-shop .kaizen-motion-bg .km-diamond { color: #ff9b35 !important; border-color: rgba(255,155,53,.9) !important; }
+body.kr-shop .kaizen-motion-bg .km-ring { color: #9a5cff !important; border-color: rgba(154,92,255,.85) !important; }
+/* Preserve readable panels while making the actual area behind them vivid and visible. */
+body.kr-forum .kr-forum-wrap,
+body.kr-shop .wrap {
+  background: transparent !important;
+}
+body.kr-forum .kr-panel,
+body.kr-forum .kr-welcome,
+body.kr-forum .kr-activity,
+body.kr-forum .kr-category-area,
+body.kr-forum .kr-tickets {
+  background-color: rgba(8, 13, 31, .70) !important;
+  border-color: rgba(83, 205, 255, .28) !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.32), 0 0 35px rgba(0,210,255,.08) !important;
+  backdrop-filter: blur(17px) saturate(1.3) !important;
+}
+body.kr-shop .hero-card,
+body.kr-shop .item,
+body.kr-shop .steps,
+body.kr-shop .modal,
+body.kr-shop .order-modal {
+  background-color: rgba(12, 13, 32, .78) !important;
+  border-color: rgba(0, 224, 255, .25) !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.34), 0 0 28px rgba(255,49,167,.08) !important;
+  backdrop-filter: blur(16px) saturate(1.25) !important;
+}
+body.kr-shop .item-art {
+  background: radial-gradient(ellipse at 50% 40%, rgba(0,225,255,.28), transparent 65%), linear-gradient(135deg, rgba(255,48,166,.13), rgba(93,63,255,.15)) !important;
+}
+@keyframes kaizen-bg-flow {
+  0% { background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 50% 50%; transform: rotate(-4deg) scale(1); }
+  50% { background-position: 60% 35%, 20% 65%, 40% 20%, 85% 60%, 50% 50%; transform: rotate(3deg) scale(1.08); }
+  100% { background-position: 100% 100%, 0% 100%, 0% 0%, 100% 0%, 50% 50%; transform: rotate(-2deg) scale(1.13); }
+}
+@keyframes kaizen-grid-slide {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 320px 260px, 0 540px, 540px 0; }
+}
+@keyframes kaizen-energy-sweep {
+  0% { transform: translate3d(-4%, -2%, 0) rotate(-3deg) scale(1); }
+  100% { transform: translate3d(5%, 3%, 0) rotate(4deg) scale(1.16); }
+}
+@media (max-width: 760px) {
+  body.kr-forum::before, body.kr-shop::before { inset: -28%; }
+  body.kr-forum::after, body.kr-shop::after { opacity: .5; }
+  .kaizen-motion-bg .km-orbit { left: -20% !important; top: 20% !important; }
+  .kaizen-motion-bg .km-hex { right: 2% !important; top: 15% !important; }
+  .kaizen-motion-bg .km-ring { right: -35% !important; top: 54% !important; }
+  .kaizen-motion-bg .km-diamond { left: 22% !important; top: 74% !important; }
+  .kaizen-motion-bg .km-triangle { left: 77% !important; top: 83% !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.kr-forum::before, body.kr-shop::before,
+  body.kr-forum::after, body.kr-shop::after,
+  .kaizen-motion-bg::before, .kaizen-motion-bg .km-shape {
+    animation: none !important;
+  }
+}
+
+
+
+/* 1.1.2 FIX: keep the animated background in the visible paint layer.
+   Previous negative z-index put the fixed layers behind the root canvas,
+   so they appeared briefly and then vanished under the page background. */
+html, body.kr-forum, body.kr-shop {
+  background-color: #080b1b !important;
+  background-image: none !important;
+}
+body.kr-forum::before,
+body.kr-shop::before {
+  z-index: 0 !important;
+  position: fixed !important;
+}
+body.kr-forum::after,
+body.kr-shop::after {
+  z-index: 0 !important;
+  position: fixed !important;
+}
+body.kr-forum > .kaizen-motion-bg,
+body.kr-shop > .kaizen-motion-bg {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+}
+/* Put page content above the background; do not use negative stacking layers. */
+body.kr-forum > :not(.kaizen-motion-bg),
+body.kr-shop > :not(.kaizen-motion-bg) {
+  position: relative;
+  z-index: 2;
+}
+/* Keep floating navigation and dialogs above the animated background. */
+body.kr-forum .kaizen-bottom-nav,
+body.kr-shop .kaizen-bottom-nav,
+body.kr-forum .modal,
+body.kr-shop .modal,
+body.kr-forum .order-modal,
+body.kr-shop .order-modal {
+  z-index: 1000 !important;
+}
+body.kr-forum .kaizen-motion-bg::before,
+body.kr-shop .kaizen-motion-bg::before {
+  opacity: 1 !important;
+  animation: kaizen-energy-sweep 17s ease-in-out infinite alternate !important;
+}
