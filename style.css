@@ -724,7 +724,8 @@ body.portal-body .portal-account .portal-btn {
 
 /* KAIZEN NEON MOTION SYSTEM — forum + shop */
 body.kr-forum,
-body.kr-shop {
+body.kr-shop,
+body.staffcmd-body {
   --km-cyan: #32f5e5;
   --km-blue: #477bff;
   --km-violet: #a855f7;
@@ -991,7 +992,8 @@ body.kr-shop {
   min-height: 100vh;
 }
 body.kr-forum::before,
-body.kr-shop::before {
+body.kr-shop::before,
+body.staffcmd-body::before {
   content: "";
   position: fixed;
   inset: -18%;
@@ -1008,7 +1010,8 @@ body.kr-shop::before {
   filter: saturate(1.35);
 }
 body.kr-forum::after,
-body.kr-shop::after {
+body.kr-shop::after,
+body.staffcmd-body::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -1187,22 +1190,25 @@ body.kr-shop .item-art {
 /* 1.1.2 FIX: keep the animated background in the visible paint layer.
    Previous negative z-index put the fixed layers behind the root canvas,
    so they appeared briefly and then vanished under the page background. */
-html, body.kr-forum, body.kr-shop {
+html, body.kr-forum, body.kr-shop, body.staffcmd-body {
   background-color: #080b1b !important;
   background-image: none !important;
 }
 body.kr-forum::before,
-body.kr-shop::before {
+body.kr-shop::before,
+body.staffcmd-body::before {
   z-index: 0 !important;
   position: fixed !important;
 }
 body.kr-forum::after,
-body.kr-shop::after {
+body.kr-shop::after,
+body.staffcmd-body::after {
   z-index: 0 !important;
   position: fixed !important;
 }
 body.kr-forum > .kaizen-motion-bg,
-body.kr-shop > .kaizen-motion-bg {
+body.kr-shop > .kaizen-motion-bg,
+body.staffcmd-body > .kaizen-motion-bg {
   position: fixed !important;
   inset: 0 !important;
   z-index: 0 !important;
@@ -1213,13 +1219,15 @@ body.kr-shop > .kaizen-motion-bg {
 }
 /* Put page content above the background; do not use negative stacking layers. */
 body.kr-forum > :not(.kaizen-motion-bg),
-body.kr-shop > :not(.kaizen-motion-bg) {
+body.kr-shop > :not(.kaizen-motion-bg),
+body.staffcmd-body > :not(.kaizen-motion-bg) {
   position: relative;
   z-index: 2;
 }
 /* Keep floating navigation and dialogs above the animated background. */
 body.kr-forum .kaizen-bottom-nav,
 body.kr-shop .kaizen-bottom-nav,
+body.staffcmd-body .kaizen-bottom-nav,
 body.kr-forum .modal,
 body.kr-shop .modal,
 body.kr-forum .order-modal,
@@ -1288,8 +1296,8 @@ body.kr-shop.kaizen-order-open {
 
 /* WebView/mobile performance profile: keep the look, lower GPU compositing cost. */
 .kaizen-motion-bg,
-body.kr-forum::before, body.kr-shop::before,
-body.kr-forum::after, body.kr-shop::after {
+body.kr-forum::before, body.kr-shop::before, body.staffcmd-body::before,
+body.kr-forum::after, body.kr-shop::after, body.staffcmd-body::after {
   will-change: auto !important;
 }
 .kaizen-motion-bg .km-shape {
@@ -1307,11 +1315,11 @@ body.kr-forum::after, body.kr-shop::after {
 .kaizen-motion-bg .km-cross {
   box-shadow: none !important;
 }
-body.kr-forum::before, body.kr-shop::before {
+body.kr-forum::before, body.kr-shop::before, body.staffcmd-body::before {
   filter: none !important;
   animation: kaizen-light-drift 42s ease-in-out infinite alternate !important;
 }
-body.kr-forum::after, body.kr-shop::after {
+body.kr-forum::after, body.kr-shop::after, body.staffcmd-body::after {
   animation: none !important;
   opacity: .28 !important;
 }
@@ -1337,13 +1345,13 @@ body.kr-shop .top { backdrop-filter: none !important; }
     animation-duration: 48s !important;
     opacity: .43 !important;
   }
-  body.kr-forum::before, body.kr-shop::before {
+  body.kr-forum::before, body.kr-shop::before, body.staffcmd-body::before {
     animation-duration: 60s !important;
   }
-  body.kr-forum::after, body.kr-shop::after { display: none !important; }
+  body.kr-forum::after, body.kr-shop::after, body.staffcmd-body::after { display: none !important; }
   .kaizen-motion-bg::before { animation: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .kaizen-motion-bg .km-shape,
-  body.kr-forum::before, body.kr-shop::before { animation: none !important; }
+  body.kr-forum::before, body.kr-shop::before, body.staffcmd-body::before { animation: none !important; }
 }
