@@ -1,17 +1,43 @@
-/* Kaizen RolePlay SA-MP live status. Public query API refreshes its cache roughly every 2 minutes. */
+/* Kaizen RolePlay server status. Android uses native SA-MP UDP query; browsers use the public API fallback. */
 (() => {
-  const host = '5.42.217.107';
-  const port = '6313';
-  const endpoint = `https://samp-api.tk/server/${host}:${port}`;
   const countEls = [...document.querySelectorAll('[data-online-count]')];
   const dots = [...document.querySelectorAll('.kaizen-online-dot')];
   if (!countEls.length) return;
 
   const setStatus = (text, state = 'unknown') => {
     countEls.forEach(el => { el.textContent = text; });
-    dots.forEach(dot => { dot.classList.remove('is-online', 'is-offline'); if (state === 'online') dot.classList.add('is-online'); if (state === 'offline') dot.classList.add('is-offline'); });
+    dots.forEach(dot => {
+      dot.classList.remove('is-online', 'is-offline');
+      if (state === 'online') dot.classList.add('is-online');
+      if (state === 'offline') dot.classList.add('is-offline');
+    });
   };
 
+  // Android WebView can send the SA-MP UDP query directly; browsers cannot.
+  if (window.KaizenAndroid && typeof window.KaizenAndroid.requestServerStatus === 'function') {
+    window.KaizenNativeStatus = {
+      nativeMode: false,
+      setNativeMode(enabled) {
+        this.nativeMode = !!enabled;
+        if (this.nativeMode) {
+          setStatus('در حال دریافت...', 'unknown');
+          window.KaizenAndroid.requestServerStatus();
+        }
+      },
+      update(players, maximum) {
+        if (!this.nativeMode) return;
+        if (Number.isFinite(players) && players >= 0) {
+          const cap = Number.isFinite(maximum) && maximum > 0 ? ` / ${maximum}` : '';
+          setStatus(`${players}${cap}`, 'online');
+        } else {
+          setStatus('بدون پاسخ از سرور', 'unknown');
+        }
+      }
+    };
+    return;
+  }
+
+  const endpoint = 'https://samp-api.tk/server/5.42.217.107:6313';
   async function updateStatus() {
     try {
       const response = await fetch(endpoint, { cache: 'no-store', headers: { 'Accept': 'application/json' } });
@@ -32,7 +58,6 @@
       console.warn('Kaizen server status could not be loaded:', error);
     }
   }
-
   updateStatus();
   window.setInterval(updateStatus, 120000);
 })();
